@@ -13,9 +13,10 @@ Each deck uses `presentations/<kebab-case-slug>/index.html` plus `sources.md`.
 - Local asset paths only.
 
 For a collection of separate lesson files, mark the index with `<main data-presentation-collection>`
-and link every collection page from it. Mark lesson links with `data-lesson`. Each lesson uses one `<main>` with `data-slide` and
-supports arrow-key navigation. Supplemental reading pages also use `<main>`. Use relative paths
-for lesson links and runtime assets so the collection opens both from disk and from Pages.
+and link every collection page from it. Mark lesson links with `data-lesson`. Each lesson uses one
+`<main>` containing one `<section data-slide>` and supports arrow-key navigation.
+Supplemental reading pages also use `<main>`. Use relative paths for lesson links and runtime
+assets so the collection opens both from disk and from Pages.
 
 ## Teaching Content
 

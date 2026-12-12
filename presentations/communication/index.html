@@ -57,11 +57,16 @@
       white-space: nowrap;
     }
     .extras {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      margin: 1.75rem 0 0;
+      margin-top: 1.75rem;
     }
+    .extras p { margin: 0.65rem 0 0; }
+    .bonus {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+    }
+    .bonus-note { color: #cbd5e1; font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -84,10 +89,13 @@
         <li><a data-lesson href="day12.html" style="--accent: #fda4af"><span>12</span> 사과와 신뢰 회복</a></li>
       </ol>
     </nav>
-    <p class="extras">
-      <a href="baleul.html">번외 · LG 발을씻자</a>
-      <a href="sources.md">출처 및 공개 검토</a>
-    </p>
+    <div class="extras">
+      <div class="bonus">
+        <a href="baleul.html" aria-describedby="bonus-note">번외 · LG 발을씻자</a>
+        <span class="bonus-note" id="bonus-note">원문 보존 자료입니다. 제품 사용 시 표시사항을 따르세요.</span>
+      </div>
+      <p><a href="sources.md">출처 및 공개 검토</a></p>
+    </div>
   </main>
 </body>
 </html>
