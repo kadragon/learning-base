@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Integrate the 12-part communication course and bonus page with an offline course index.
+
 - [done] Fit the #clone mock at laptop-window heights; correct two unverified numbers in comments (2026-07-29)
   → docs/runbook.md
 

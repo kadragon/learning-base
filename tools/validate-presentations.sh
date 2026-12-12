@@ -56,7 +56,12 @@ while IFS= read -r -d '' deck; do
       "Wrap slide content in one main element." \
       "docs/conventions.md"
 
-  if rg -q '<main class="reveal">' "$deck"; then
+  if rg -q '<main[[:space:]][^>]*data-presentation-collection([[:space:]>])' "$deck"; then
+    python3 "$project_dir/tools/validate-presentation-collection.py" "$deck_dir" ||
+      report_failure "$deck_dir has invalid collection pages" \
+        "Check collection navigation, semantics, and runtime asset paths." \
+        "docs/conventions.md"
+  elif rg -q '<main class="reveal">' "$deck"; then
     rg -q '<div class="slides">' "$deck" &&
       rg -q '<section([[:space:]>])' "$deck" &&
       rg -q 'Reveal\.initialize\(' "$deck" &&

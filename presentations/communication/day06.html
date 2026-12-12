@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>커뮤니케이션 스킬 06 — 회의 효율화</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    --s: calc(min(100vw, calc(100vh * 16 / 9)) / 80);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── Left panel ── */
+  .left-panel {
+    width: 38%;
+    background: linear-gradient(155deg, #1e1b4b 0%, #4338ca 60%, #818cf8 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 5% 6% 6%;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    right: -30%; top: -20%;
+    width: 70%; height: 70%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    right: -10%; bottom: -15%;
+    width: 50%; height: 50%;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .page-num {
+    font-size: calc(var(--s) * 0.85);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  .category {
+    font-size: calc(var(--s) * 1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: calc(var(--s) * 0.8);
+    position: relative; z-index: 1;
+  }
+  .divider {
+    width: 48px; height: 4px;
+    border-radius: 2px;
+    background: #a5b4fc;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  h1 {
+    font-size: calc(var(--s) * 2.6);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: calc(var(--s) * 1.4);
+    position: relative; z-index: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent {
+    display: block;
+    font-size: calc(var(--s) * 3.4);
+    color: #a5b4fc;
+  }
+  .subtitle {
+    font-size: calc(var(--s) * 1.15);
+    line-height: 1.65;
+    opacity: 0.82;
+    position: relative; z-index: 1;
+    font-weight: 400;
+  }
+
+  /* ── Right panel ── */
+  .right-panel {
+    flex: 1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 5.5% 4% 5%;
+    gap: 3%;
+  }
+
+  .card {
+    background: white;
+    border-radius: calc(var(--s) * 0.6);
+    padding: calc(var(--s) * 1.1) calc(var(--s) * 1.4);
+    display: flex;
+    gap: calc(var(--s) * 1.2);
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: calc(var(--s) * 0.35) solid #4338ca;
+  }
+  .card-icon {
+    font-size: calc(var(--s) * 2.2);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: calc(var(--s) * 0.1);
+  }
+  .card-body h3 {
+    font-size: calc(var(--s) * 1.3);
+    font-weight: 700;
+    color: #1e1b4b;
+    margin-bottom: calc(var(--s) * 0.45);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-body p {
+    font-size: calc(var(--s) * 1.1);
+    color: #475569;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .card-body p strong { color: #1e293b; }
+  .card-body .voice {
+    margin-top: calc(var(--s) * 0.55);
+    font-size: calc(var(--s) * 0.95);
+    font-style: italic;
+    padding-left: calc(var(--s) * 0.7);
+    border-left: 3px solid #a5b4fc;
+    color: #4338ca;
+    line-height: 1.5;
+  }
+
+  .insight-bar {
+    background: #fffbeb;
+    border: 1.5px solid #fbbf24;
+    border-radius: calc(var(--s) * 0.5);
+    padding: calc(var(--s) * 0.8) calc(var(--s) * 1.2);
+    display: flex;
+    gap: calc(var(--s) * 0.8);
+    align-items: center;
+    font-size: calc(var(--s) * 1.0);
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .insight-bar .icon { font-size: calc(var(--s) * 1.4); flex-shrink: 0; }
+
+  /* ── File Nav ── */
+  .file-nav {
+    position: fixed;
+    bottom: 2.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px;
+    padding: 5px 10px;
+    backdrop-filter: blur(8px);
+  }
+  .file-nav a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+    font-family: 'Pretendard Variable', sans-serif;
+  }
+  .file-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+  .file-nav a.active { background: rgba(255,255,255,0.2); color: white; }
+  .file-nav .sep { color: rgba(255,255,255,0.2); font-size: 9px; }
+</style>
+<link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" data-slide aria-labelledby="lesson-title">
+    <div class="left-panel">
+      <div class="page-num">Skill 06</div>
+      <div class="category">Communication</div>
+      <div class="divider"></div>
+      <h1 id="lesson-title">꼭지 6<span class="accent">회의<br>효율화</span></h1>
+      <p class="subtitle">회의가 긴 게 문제가 아니다.<br>끝나고 아무도 뭘 해야 하는지<br>모르는 게 문제다.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <div class="card-body">
+          <h3>회의 전 — 안건+목표+기대 결론 미리 공유</h3>
+          <p>"무슨 얘기 할지"가 아니라 <strong>"무엇을 결정해야 하는지"</strong>를 회의 전에 공유한다. 1주일 전이 이상이지만 최소 하루 전, 안건·목표·기대 결론 세 가지면 충분하다.<br>공유 전에 한 줄만 추가하면 효과가 다르다 — <strong>"이 안건에서 현장(또는 다른 부서)이 막힐 지점이 뭔지"</strong> 예측을 함께 넣는 것.</p>
+          <p class="voice">"사전에 안건과 자료를 배포한 회의는 1시간 안에 끝나고 다음 날부터 일이 움직였다." — 53세 교육 및 훈련 사무원</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⏱️</div>
+        <div class="card-body">
+          <h3>회의 끝 3분 — 결정·담당자·마감 구두+기록</h3>
+          <p>자리를 파하기 전 3분: <strong>"결정된 것은 OO, ○○ 씨가 ○월 ○일까지, 이견 있으면 24시간 내에"</strong>라고 구두로 한 번 정리하고 메시지로 공유한다.<br>표나 사진으로 공유할 때는 반드시 <strong>이견 채널을 함께 열어둔다.</strong> 빠른 공유가 이견 제기를 막는 도구가 되면 안 된다.</p>
+          <p class="voice">"결정사항을 표로 만들어 그 자리에서 공유한 후론 '그 얘기가 그 얘기였나요?'가 없어졌다." — 36세 교육 및 훈련 사무원</p>
+        </div>
+      </div>
+
+      <div class="insight-bar">
+        <span class="icon">⚠️</span>
+        <span><strong>함정 주의:</strong> 안건 배포·결론 기록이 완벽해도 참석자들이 다른 언어로 읽으면 회의 후 현장은 딴 방향으로 움직인다. 형식은 기록을 해결하지만 <strong>번역은 해결 못 한다.</strong> 안건 공유 전, 서로 다른 부서·현장이 "이 결정에서 다르게 이해할 지점"을 한 줄 예측하는 습관이 회의 질을 바꾼다.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="file-nav" aria-label="강의 이동">
+  <a href="day01.html">Day 01</a>
+  <span class="sep">·</span>
+  <a href="day02.html">Day 02</a>
+  <span class="sep">·</span>
+  <a href="day03.html">Day 03</a>
+  <span class="sep">·</span>
+  <a href="day04.html">Day 04</a>
+  <span class="sep">·</span>
+  <a href="day05.html">Day 05</a>
+  <span class="sep">·</span>
+  <a href="day06.html" class="active" aria-current="page">Day 06</a>
+  <span class="sep">·</span>
+  <a href="day07.html">Day 07</a>
+  <span class="sep">·</span>
+  <a href="day08.html">Day 08</a>
+  <span class="sep">·</span>
+  <a href="day09.html">Day 09</a>
+  <span class="sep">·</span>
+  <a href="day10.html">Day 10</a>
+  <span class="sep">·</span>
+  <a href="day11.html">Day 11</a>
+  <span class="sep">·</span>
+  <a href="day12.html">Day 12</a>
+  <span class="sep">·</span>
+  <a href="index.html">목록</a>
+</nav>
+</body>
+</html>

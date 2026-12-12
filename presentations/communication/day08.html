@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>커뮤니케이션 스킬 08 — 부정적 피드백 주고받기</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    --s: calc(min(100vw, calc(100vh * 16 / 9)) / 80);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── Left panel ── */
+  .left-panel {
+    width: 38%;
+    background: linear-gradient(155deg, #422006 0%, #a16207 60%, #eab308 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 5% 6% 6%;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    right: -30%; top: -20%;
+    width: 70%; height: 70%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    right: -10%; bottom: -15%;
+    width: 50%; height: 50%;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .page-num {
+    font-size: calc(var(--s) * 0.85);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  .category {
+    font-size: calc(var(--s) * 1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: calc(var(--s) * 0.8);
+    position: relative; z-index: 1;
+  }
+  .divider {
+    width: 48px; height: 4px;
+    border-radius: 2px;
+    background: #fde047;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  h1 {
+    font-size: calc(var(--s) * 2.6);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: calc(var(--s) * 1.4);
+    position: relative; z-index: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent {
+    display: block;
+    font-size: calc(var(--s) * 3.4);
+    color: #fde047;
+  }
+  .subtitle {
+    font-size: calc(var(--s) * 1.15);
+    line-height: 1.65;
+    opacity: 0.82;
+    position: relative; z-index: 1;
+    font-weight: 400;
+  }
+
+  /* ── Right panel ── */
+  .right-panel {
+    flex: 1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 5.5% 4% 5%;
+    gap: 3%;
+  }
+
+  .card {
+    background: white;
+    border-radius: calc(var(--s) * 0.6);
+    padding: calc(var(--s) * 1.1) calc(var(--s) * 1.4);
+    display: flex;
+    gap: calc(var(--s) * 1.2);
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: calc(var(--s) * 0.35) solid #a16207;
+  }
+  .card-icon {
+    font-size: calc(var(--s) * 2.2);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: calc(var(--s) * 0.1);
+  }
+  .card-body h3 {
+    font-size: calc(var(--s) * 1.3);
+    font-weight: 700;
+    color: #422006;
+    margin-bottom: calc(var(--s) * 0.45);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-body p {
+    font-size: calc(var(--s) * 1.1);
+    color: #475569;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .card-body p strong { color: #1e293b; }
+  .card-body .voice {
+    margin-top: calc(var(--s) * 0.55);
+    font-size: calc(var(--s) * 0.95);
+    font-style: italic;
+    padding-left: calc(var(--s) * 0.7);
+    border-left: 3px solid #fde047;
+    color: #a16207;
+    line-height: 1.5;
+  }
+
+  .insight-bar {
+    background: #fffbeb;
+    border: 1.5px solid #fbbf24;
+    border-radius: calc(var(--s) * 0.5);
+    padding: calc(var(--s) * 0.8) calc(var(--s) * 1.2);
+    display: flex;
+    gap: calc(var(--s) * 0.8);
+    align-items: center;
+    font-size: calc(var(--s) * 1.0);
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .insight-bar .icon { font-size: calc(var(--s) * 1.4); flex-shrink: 0; }
+
+  /* ── File Nav ── */
+  .file-nav {
+    position: fixed;
+    bottom: 2.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px;
+    padding: 5px 10px;
+    backdrop-filter: blur(8px);
+  }
+  .file-nav a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+    font-family: 'Pretendard Variable', sans-serif;
+  }
+  .file-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+  .file-nav a.active { background: rgba(255,255,255,0.2); color: white; }
+  .file-nav .sep { color: rgba(255,255,255,0.2); font-size: 9px; }
+</style>
+<link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" data-slide aria-labelledby="lesson-title">
+    <div class="left-panel">
+      <div class="page-num">Skill 08</div>
+      <div class="category">Communication</div>
+      <div class="divider"></div>
+      <h1 id="lesson-title">꼭지 8<span class="accent">부정적 피드백<br>주고받기</span></h1>
+      <p class="subtitle">지적은 쉽다.<br>다음을 바꾸는 피드백은<br>다른 기술이 필요하다.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <div class="card-body">
+          <h3>질문형으로 스스로 깨닫게</h3>
+          <p>직설적으로 지적하면 위축되고, 너무 부드러우면 핵심이 흐려진다. <strong>"이 부분을 더 나은 방법으로 할 순 없을까?"</strong>라고 먼저 물으면 상대가 스스로 문제를 깨닫고 훨씬 쉽게 받아들인다.</p>
+          <p class="voice">손가락이 잘릴 수 있다고 표정 없이 지적했는데, 내 목소리가 너무 차가웠는지 이후로 둘 사이에 어색한 공기가 맴돌았다. — 41세 교육 및 훈련 사무원</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <div class="card-body">
+          <h3>근거+대안 순서로 명확하게</h3>
+          <p>돌려 말하면 결국 다시 명확히 지적해야 하는 순간이 온다. <strong>"기준(조항)+현장 상황+해결 방안"</strong> 순서로 전달하면 상대는 질책이 아니라 가이드로 받아들인다. 지적 전에 상대의 의도를 먼저 인정하면 자존심 상하지 않고 수용한다.</p>
+          <p class="voice">"이 조항 해석이 정확하지 않은 것 같은데 한번 재검토 부탁드려도 될까요?"라고 조심스레 말씀드렸을 때, 그분이 "아, 정말요? 제가 놓쳤네요. 고마워요"라고 하셨다. — 71세 국가행정 사무원</p>
+        </div>
+      </div>
+
+      <div class="insight-bar">
+        <span class="icon">⚠️</span>
+        <span><strong>함정 주의:</strong> "규정상 불가"만 반복하는 건 피드백이 아니라 거부다. 대안 없는 지적은 상대를 방어적으로 만들 뿐, 다음 행동을 바꾸지 못한다. <strong>피드백엔 언제나 "그럼 다음엔 어떻게"가 붙어야 한다.</strong></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="file-nav" aria-label="강의 이동">
+  <a href="day01.html">Day 01</a>
+  <span class="sep">·</span>
+  <a href="day02.html">Day 02</a>
+  <span class="sep">·</span>
+  <a href="day03.html">Day 03</a>
+  <span class="sep">·</span>
+  <a href="day04.html">Day 04</a>
+  <span class="sep">·</span>
+  <a href="day05.html">Day 05</a>
+  <span class="sep">·</span>
+  <a href="day06.html">Day 06</a>
+  <span class="sep">·</span>
+  <a href="day07.html">Day 07</a>
+  <span class="sep">·</span>
+  <a href="day08.html" class="active" aria-current="page">Day 08</a>
+  <span class="sep">·</span>
+  <a href="day09.html">Day 09</a>
+  <span class="sep">·</span>
+  <a href="day10.html">Day 10</a>
+  <span class="sep">·</span>
+  <a href="day11.html">Day 11</a>
+  <span class="sep">·</span>
+  <a href="day12.html">Day 12</a>
+  <span class="sep">·</span>
+  <a href="index.html">목록</a>
+</nav>
+</body>
+</html>

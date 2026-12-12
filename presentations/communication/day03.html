@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>커뮤니케이션 스킬 03 — 경청과 공감</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    --s: calc(min(100vw, calc(100vh * 16 / 9)) / 80);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── Left panel ── */
+  .left-panel {
+    width: 38%;
+    background: linear-gradient(155deg, #1b3a1b 0%, #2e7d32 60%, #43a047 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 5% 6% 6%;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    right: -30%; top: -20%;
+    width: 70%; height: 70%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    right: -10%; bottom: -15%;
+    width: 50%; height: 50%;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .page-num {
+    font-size: calc(var(--s) * 0.85);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  .category {
+    font-size: calc(var(--s) * 1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: calc(var(--s) * 0.8);
+    position: relative; z-index: 1;
+  }
+  .divider {
+    width: 48px; height: 4px;
+    border-radius: 2px;
+    background: #a5d6a7;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  h1 {
+    font-size: calc(var(--s) * 2.6);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: calc(var(--s) * 1.4);
+    position: relative; z-index: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent {
+    display: block;
+    font-size: calc(var(--s) * 3.4);
+    color: #a5d6a7;
+  }
+  .subtitle {
+    font-size: calc(var(--s) * 1.15);
+    line-height: 1.65;
+    opacity: 0.82;
+    position: relative; z-index: 1;
+    font-weight: 400;
+  }
+
+  /* ── Right panel ── */
+  .right-panel {
+    flex: 1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 5.5% 4% 5%;
+    gap: 3%;
+  }
+
+  .card {
+    background: white;
+    border-radius: calc(var(--s) * 0.6);
+    padding: calc(var(--s) * 1.1) calc(var(--s) * 1.4);
+    display: flex;
+    gap: calc(var(--s) * 1.2);
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: calc(var(--s) * 0.35) solid #2e7d32;
+  }
+  .card-icon {
+    font-size: calc(var(--s) * 2.2);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: calc(var(--s) * 0.1);
+  }
+  .card-body h3 {
+    font-size: calc(var(--s) * 1.3);
+    font-weight: 700;
+    color: #1b3a1b;
+    margin-bottom: calc(var(--s) * 0.45);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-body p {
+    font-size: calc(var(--s) * 1.1);
+    color: #475569;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .card-body p strong { color: #1e293b; }
+  .card-body .voice {
+    margin-top: calc(var(--s) * 0.55);
+    font-size: calc(var(--s) * 0.95);
+    font-style: italic;
+    padding-left: calc(var(--s) * 0.7);
+    border-left: 3px solid #a5d6a7;
+    color: #2e7d32;
+    line-height: 1.5;
+  }
+
+  .insight-bar {
+    background: #fffbeb;
+    border: 1.5px solid #fbbf24;
+    border-radius: calc(var(--s) * 0.5);
+    padding: calc(var(--s) * 0.8) calc(var(--s) * 1.2);
+    display: flex;
+    gap: calc(var(--s) * 0.8);
+    align-items: center;
+    font-size: calc(var(--s) * 1.0);
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .insight-bar .icon { font-size: calc(var(--s) * 1.4); flex-shrink: 0; }
+  /* ── File Nav ── */
+  .file-nav {
+    position: fixed;
+    bottom: 2.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px;
+    padding: 5px 10px;
+    backdrop-filter: blur(8px);
+  }
+  .file-nav a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+    font-family: 'Pretendard Variable', sans-serif;
+  }
+  .file-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+  .file-nav a.active { background: rgba(255,255,255,0.2); color: white; }
+  .file-nav .sep { color: rgba(255,255,255,0.2); font-size: 9px; }
+</style>
+<link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" data-slide aria-labelledby="lesson-title">
+    <div class="left-panel">
+      <div class="page-num">Skill 03</div>
+      <div class="category">Communication</div>
+      <div class="divider"></div>
+      <h1 id="lesson-title">꼭지 3<span class="accent">경청과<br>공감</span></h1>
+      <p class="subtitle">규정을 정확히 알아도<br>상대가 원하는 걸 모르면<br>민원만 하나 더 생긴다.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="card">
+        <div class="card-icon">👂</div>
+        <div class="card-body">
+          <h3>민원·요청의 표면 아래를 파라</h3>
+          <p><strong>"기초연금을 못 받는다"</strong> 뒤에 실은 <strong>의료비 걱정</strong>이 있었다.<br>첫 질문에서 멈추면 민원은 닫혀도 문제는 안 풀린다. <strong>서너 번 더 묻는 것</strong>이 경청의 실체다.</p>
+          <p class="voice">"진짜 필요를 찾고 나서야 내가 뭘 설명해야 하는지 보였다." — 31세 국가행정 사무원</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <div class="card-body">
+          <h3>감정 상태를 읽고 말의 순서를 바꿔라</h3>
+          <p>같은 규정 설명도 <strong>감정 인정 먼저 → 규정 설명</strong> 순이면 수용률이 다르다.<br>거절도 <strong>"안 됩니다"</strong>보다 <strong>"이 방법은 어떨까요"</strong>가 통한다. 말 내용보다 순서가 결과를 바꾼다.</p>
+          <p class="voice">"'안 됩니다' 대신 대안을 먼저 제시하니 거절이 협력이 됐다." — 27세 국가행정 사무원</p>
+        </div>
+      </div>
+
+      <div class="insight-bar">
+        <span class="icon">💡</span>
+        <span><strong>두 스킬의 관계:</strong> 경청이 선행되어야 정확한 표현이 효력을 갖는다. 상대가 원하는 게 뭔지 모르고 쓴 정확한 공문은 민원을 하나 더 만들 뿐이다. <strong>경청 → 표현</strong>은 순서가 있다.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="file-nav" aria-label="강의 이동">
+  <a href="day01.html">Day 01</a>
+  <span class="sep">·</span>
+  <a href="day02.html">Day 02</a>
+  <span class="sep">·</span>
+  <a href="day03.html" class="active" aria-current="page">Day 03</a>
+  <span class="sep">·</span>
+  <a href="day04.html">Day 04</a>
+  <span class="sep">·</span>
+  <a href="day05.html">Day 05</a>
+  <span class="sep">·</span>
+  <a href="day06.html">Day 06</a>
+  <span class="sep">·</span>
+  <a href="day07.html">Day 07</a>
+  <span class="sep">·</span>
+  <a href="day08.html">Day 08</a>
+  <span class="sep">·</span>
+  <a href="day09.html">Day 09</a>
+  <span class="sep">·</span>
+  <a href="day10.html">Day 10</a>
+  <span class="sep">·</span>
+  <a href="day11.html">Day 11</a>
+  <span class="sep">·</span>
+  <a href="day12.html">Day 12</a>
+  <span class="sep">·</span>
+  <a href="index.html">목록</a>
+</nav>
+</body>
+</html>

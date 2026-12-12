@@ -72,6 +72,11 @@ For the imported workshop, preview `/presentations/genai-lecture/` and
 `/presentations/genai-lecture/practice.html`. The workshop uses local Reveal.js packages
 already checked into the deck, so the same server also works for its tools.
 
+For the communication course, open `presentations/communication/index.html` directly from a
+checkout for offline use, or use `/presentations/communication/` on a static server.
+Check every index link, both arrow-key directions between lessons, and return-to-index links.
+The bonus page is read by scrolling. External reference links require internet access.
+
 ## Browser Verification
 
 For each changed deck:
