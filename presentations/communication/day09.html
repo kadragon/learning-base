@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>커뮤니케이션 스킬 09 — 지시와 위임</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    --s: calc(min(100vw, calc(100vh * 16 / 9)) / 80);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── Left panel ── */
+  .left-panel {
+    width: 38%;
+    background: linear-gradient(155deg, #1a2e05 0%, #4d7c0f 60%, #84cc16 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 5% 6% 6%;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    right: -30%; top: -20%;
+    width: 70%; height: 70%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    right: -10%; bottom: -15%;
+    width: 50%; height: 50%;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .page-num {
+    font-size: calc(var(--s) * 0.85);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  .category {
+    font-size: calc(var(--s) * 1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: calc(var(--s) * 0.8);
+    position: relative; z-index: 1;
+  }
+  .divider {
+    width: 48px; height: 4px;
+    border-radius: 2px;
+    background: #bef264;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  h1 {
+    font-size: calc(var(--s) * 2.6);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: calc(var(--s) * 1.4);
+    position: relative; z-index: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent {
+    display: block;
+    font-size: calc(var(--s) * 3.4);
+    color: #bef264;
+  }
+  .subtitle {
+    font-size: calc(var(--s) * 1.15);
+    line-height: 1.65;
+    opacity: 0.82;
+    position: relative; z-index: 1;
+    font-weight: 400;
+  }
+
+  /* ── Right panel ── */
+  .right-panel {
+    flex: 1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 5.5% 4% 5%;
+    gap: 3%;
+  }
+
+  .card {
+    background: white;
+    border-radius: calc(var(--s) * 0.6);
+    padding: calc(var(--s) * 1.1) calc(var(--s) * 1.4);
+    display: flex;
+    gap: calc(var(--s) * 1.2);
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: calc(var(--s) * 0.35) solid #4d7c0f;
+  }
+  .card-icon {
+    font-size: calc(var(--s) * 2.2);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: calc(var(--s) * 0.1);
+  }
+  .card-body h3 {
+    font-size: calc(var(--s) * 1.3);
+    font-weight: 700;
+    color: #1a2e05;
+    margin-bottom: calc(var(--s) * 0.45);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-body p {
+    font-size: calc(var(--s) * 1.1);
+    color: #475569;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .card-body p strong { color: #1e293b; }
+  .card-body .voice {
+    margin-top: calc(var(--s) * 0.55);
+    font-size: calc(var(--s) * 0.95);
+    font-style: italic;
+    padding-left: calc(var(--s) * 0.7);
+    border-left: 3px solid #bef264;
+    color: #4d7c0f;
+    line-height: 1.5;
+  }
+
+  .insight-bar {
+    background: #fffbeb;
+    border: 1.5px solid #fbbf24;
+    border-radius: calc(var(--s) * 0.5);
+    padding: calc(var(--s) * 0.8) calc(var(--s) * 1.2);
+    display: flex;
+    gap: calc(var(--s) * 0.8);
+    align-items: center;
+    font-size: calc(var(--s) * 1.0);
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .insight-bar .icon { font-size: calc(var(--s) * 1.4); flex-shrink: 0; }
+
+  /* ── File Nav ── */
+  .file-nav {
+    position: fixed;
+    bottom: 2.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px;
+    padding: 5px 10px;
+    backdrop-filter: blur(8px);
+  }
+  .file-nav a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+    font-family: 'Pretendard Variable', sans-serif;
+  }
+  .file-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+  .file-nav a.active { background: rgba(255,255,255,0.2); color: white; }
+  .file-nav .sep { color: rgba(255,255,255,0.2); font-size: 9px; }
+</style>
+<link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" data-slide aria-labelledby="lesson-title">
+    <div class="left-panel">
+      <div class="page-num">Skill 09</div>
+      <div class="category">Communication</div>
+      <div class="divider"></div>
+      <h1 id="lesson-title">꼭지 9<span class="accent">지시와<br>위임</span></h1>
+      <p class="subtitle">일을 넘기는 건 쉽다.<br>기준 없이 넘기면<br>부메랑이 되어 돌아온다.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <div class="card-body">
+          <h3>자유 범위와 제약 범위를 먼저 긋기</h3>
+          <p>"저거 정리해놔"처럼 던지면 나중에 놓친 부분이 꼭 생긴다. 위임 전 <strong>"여기까지는 자유, 여기서 여기까지는 제약"</strong>이라는 기준을 분명히 주고, 체크리스트로 중간 확인을 하면 결과가 안정된다.</p>
+          <p class="voice">"저거 도표로 정리해놔"라고 던져놨다가 피드백 본 뒤 "내가 직접 할 걸" 후회한 적이 너무 많다. — 46세 교육 및 훈련 사무원</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">⏳</div>
+        <div class="card-body">
+          <h3>맡기기 전에 '언제까지'와 '왜'부터</h3>
+          <p>거절을 못 해서 떠안거나, 일방적으로 지시만 하면 책임소재가 흐려진다. 위임 전 <strong>"언제까지 가능한지"</strong> 먼저 묻고 불가능하면 그 자리에서 담당자를 제안하며, 지시에는 "왜 필요한지" 맥락을 함께 준다.</p>
+          <p class="voice">"혜지, 이 매뉴얼 정리 부탁인데... 바쁘면 괜찮아"라고 하면 거절을 못 하고, 자기 일은 미루고 그걸 먼저 해버립니다. — 42세 교육 및 훈련 사무원</p>
+        </div>
+      </div>
+
+      <div class="insight-bar">
+        <span class="icon">⚠️</span>
+        <span><strong>함정 주의:</strong> "알겠습니다"라는 대답과 "이해했다"는 다르다. 눈빛이 안 살아있는 대답은 지시가 아니라 순응일 뿐이다. <strong>기준과 이유 없는 위임은 언젠가 다시 내 책상으로 돌아온다.</strong></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="file-nav" aria-label="강의 이동">
+  <a href="day01.html">Day 01</a>
+  <span class="sep">·</span>
+  <a href="day02.html">Day 02</a>
+  <span class="sep">·</span>
+  <a href="day03.html">Day 03</a>
+  <span class="sep">·</span>
+  <a href="day04.html">Day 04</a>
+  <span class="sep">·</span>
+  <a href="day05.html">Day 05</a>
+  <span class="sep">·</span>
+  <a href="day06.html">Day 06</a>
+  <span class="sep">·</span>
+  <a href="day07.html">Day 07</a>
+  <span class="sep">·</span>
+  <a href="day08.html">Day 08</a>
+  <span class="sep">·</span>
+  <a href="day09.html" class="active" aria-current="page">Day 09</a>
+  <span class="sep">·</span>
+  <a href="day10.html">Day 10</a>
+  <span class="sep">·</span>
+  <a href="day11.html">Day 11</a>
+  <span class="sep">·</span>
+  <a href="day12.html">Day 12</a>
+  <span class="sep">·</span>
+  <a href="index.html">목록</a>
+</nav>
+</body>
+</html>

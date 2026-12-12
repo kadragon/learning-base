@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>커뮤니케이션 스킬</title>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      font: 1rem/1.5 "Pretendard Variable", "Malgun Gothic", sans-serif;
+    }
+    main {
+      max-width: 62rem;
+      margin: auto;
+      padding: clamp(1.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+    .subtitle { margin: 0.65rem 0 1.75rem; color: #cbd5e1; }
+    ol {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    a { color: #bfdbfe; }
+    .lessons a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      height: 100%;
+      padding: 0.8rem 1rem;
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-left: 4px solid var(--accent);
+      border-radius: 0.55rem;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .lessons a:hover { background: #334155; }
+    a:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    .lessons span {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .extras {
+      margin-top: 1.75rem;
+    }
+    .extras p { margin: 0.65rem 0 0; }
+    .bonus {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+    }
+    .bonus-note { color: #cbd5e1; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main data-presentation-collection>
+    <h1>커뮤니케이션 스킬</h1>
+    <p class="subtitle">공공기관·대학 직원을 위한 12회 강의</p>
+    <nav aria-label="강의 목록">
+      <ol class="lessons" role="list">
+        <li><a data-lesson href="day01.html" style="--accent: #90caf9"><span>01</span> 명확하고 정확한 표현</a></li>
+        <li><a data-lesson href="day02.html" style="--accent: #c4b5fd"><span>02</span> 가족 간 소통</a></li>
+        <li><a data-lesson href="day03.html" style="--accent: #a5d6a7"><span>03</span> 경청과 공감</a></li>
+        <li><a data-lesson href="day04.html" style="--accent: #5eead4"><span>04</span> 부서 간 협업·조율</a></li>
+        <li><a data-lesson href="day05.html" style="--accent: #fcd34d"><span>05</span> 상향 보고</a></li>
+        <li><a data-lesson href="day06.html" style="--accent: #a5b4fc"><span>06</span> 회의 효율화</a></li>
+        <li><a data-lesson href="day07.html" style="--accent: #fca5a5"><span>07</span> 세대 차이 소통</a></li>
+        <li><a data-lesson href="day08.html" style="--accent: #fde047"><span>08</span> 부정적 피드백 주고받기</a></li>
+        <li><a data-lesson href="day09.html" style="--accent: #bef264"><span>09</span> 지시와 위임</a></li>
+        <li><a data-lesson href="day10.html" style="--accent: #67e8f9"><span>10</span> 이메일·메신저 톤 관리</a></li>
+        <li><a data-lesson href="day11.html" style="--accent: #f0abfc"><span>11</span> 발표·설명 스킬</a></li>
+        <li><a data-lesson href="day12.html" style="--accent: #fda4af"><span>12</span> 사과와 신뢰 회복</a></li>
+      </ol>
+    </nav>
+    <div class="extras">
+      <div class="bonus">
+        <a href="baleul.html" aria-describedby="bonus-note">번외 · LG 발을씻자</a>
+        <span class="bonus-note" id="bonus-note">원문 보존 자료입니다. 제품 사용 시 표시사항을 따르세요.</span>
+      </div>
+      <p><a href="sources.md">출처 및 공개 검토</a></p>
+    </div>
+  </main>
+</body>
+</html>

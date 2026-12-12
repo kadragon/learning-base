@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>커뮤니케이션 스킬 12 — 사과와 신뢰 회복</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
+  }
+
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    --s: calc(min(100vw, calc(100vh * 16 / 9)) / 80);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ── Left panel ── */
+  .left-panel {
+    width: 38%;
+    background: linear-gradient(155deg, #4c0519 0%, #be123c 60%, #f43f5e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6% 5% 6% 6%;
+    position: relative;
+    overflow: hidden;
+    color: white;
+  }
+  .left-panel::before {
+    content: '';
+    position: absolute;
+    right: -30%; top: -20%;
+    width: 70%; height: 70%;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .left-panel::after {
+    content: '';
+    position: absolute;
+    right: -10%; bottom: -15%;
+    width: 50%; height: 50%;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .page-num {
+    font-size: calc(var(--s) * 0.85);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  .category {
+    font-size: calc(var(--s) * 1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: calc(var(--s) * 0.8);
+    position: relative; z-index: 1;
+  }
+  .divider {
+    width: 48px; height: 4px;
+    border-radius: 2px;
+    background: #fda4af;
+    margin-bottom: calc(var(--s) * 1.2);
+    position: relative; z-index: 1;
+  }
+  h1 {
+    font-size: calc(var(--s) * 2.6);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: calc(var(--s) * 1.4);
+    position: relative; z-index: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 .accent {
+    display: block;
+    font-size: calc(var(--s) * 3.4);
+    color: #fda4af;
+  }
+  .subtitle {
+    font-size: calc(var(--s) * 1.15);
+    line-height: 1.65;
+    opacity: 0.82;
+    position: relative; z-index: 1;
+    font-weight: 400;
+  }
+
+  /* ── Right panel ── */
+  .right-panel {
+    flex: 1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5% 5.5% 4% 5%;
+    gap: 3%;
+  }
+
+  .card {
+    background: white;
+    border-radius: calc(var(--s) * 0.6);
+    padding: calc(var(--s) * 1.1) calc(var(--s) * 1.4);
+    display: flex;
+    gap: calc(var(--s) * 1.2);
+    align-items: flex-start;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: calc(var(--s) * 0.35) solid #be123c;
+  }
+  .card-icon {
+    font-size: calc(var(--s) * 2.2);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: calc(var(--s) * 0.1);
+  }
+  .card-body h3 {
+    font-size: calc(var(--s) * 1.3);
+    font-weight: 700;
+    color: #4c0519;
+    margin-bottom: calc(var(--s) * 0.45);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .card-body p {
+    font-size: calc(var(--s) * 1.1);
+    color: #475569;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .card-body p strong { color: #1e293b; }
+  .card-body .voice {
+    margin-top: calc(var(--s) * 0.55);
+    font-size: calc(var(--s) * 0.95);
+    font-style: italic;
+    padding-left: calc(var(--s) * 0.7);
+    border-left: 3px solid #fda4af;
+    color: #be123c;
+    line-height: 1.5;
+  }
+
+  .insight-bar {
+    background: #fffbeb;
+    border: 1.5px solid #fbbf24;
+    border-radius: calc(var(--s) * 0.5);
+    padding: calc(var(--s) * 0.8) calc(var(--s) * 1.2);
+    display: flex;
+    gap: calc(var(--s) * 0.8);
+    align-items: center;
+    font-size: calc(var(--s) * 1.0);
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .insight-bar .icon { font-size: calc(var(--s) * 1.4); flex-shrink: 0; }
+
+  /* ── File Nav ── */
+  .file-nav {
+    position: fixed;
+    bottom: 2.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 100;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 40px;
+    padding: 5px 10px;
+    backdrop-filter: blur(8px);
+  }
+  .file-nav a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    transition: all 0.18s;
+    letter-spacing: 0.03em;
+    font-family: 'Pretendard Variable', sans-serif;
+  }
+  .file-nav a:hover { background: rgba(255,255,255,0.15); color: white; }
+  .file-nav a.active { background: rgba(255,255,255,0.2); color: white; }
+  .file-nav .sep { color: rgba(255,255,255,0.2); font-size: 9px; }
+</style>
+<link rel="stylesheet" href="assets/lesson.css">
+<script src="assets/lesson.js" defer></script>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" data-slide aria-labelledby="lesson-title">
+    <div class="left-panel">
+      <div class="page-num">Skill 12</div>
+      <div class="category">Communication</div>
+      <div class="divider"></div>
+      <h1 id="lesson-title">꼭지 12<span class="accent">사과와<br>신뢰 회복</span></h1>
+      <p class="subtitle">잘못을 인정하는 순간보다<br>그 다음 한마디가<br>신뢰를 가른다.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="card">
+        <div class="card-icon">🙇</div>
+        <div class="card-body">
+          <h3>사과 뒤엔 반드시 대안을</h3>
+          <p>잘못이 확인되면 지체 없이 직접 연락해 사과하고, <strong>"제 실수 때문에 혼란을 드렸고, 이제 이렇게 진행하면 된다"</strong>는 명확한 대안을 먼저 제시해야 신뢰 회복 속도가 빨라진다. 사과만 하고 대안이 없으면 불신은 지워지지 않는다.</p>
+          <p class="voice">보육료 지원 기준을 잘못 설명했다가 나중에 정정하게 됐을 때, 그분은 "처음부터 정확히 알려줬으면 몇 달 전에 신청했을 텐데"라며 불신이 지워지지 않았다. — 29세 공공행정 사무원</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔁</div>
+        <div class="card-body">
+          <h3>구체적 재발 방지 약속으로 마무리</h3>
+          <p>"제 실수예요"라는 인정에서 멈추면 관계는 회복되지 않는다. <strong>"그럴 일이 다시 없도록 제가 이렇게 하겠습니다"</strong>라는 구체적 행동을 약속하면, 상대는 훨씬 빨리 받아들인다.</p>
+          <p class="voice">"아, 제가 먼저 챙기지 못해서 그 일이 밀렸네요, 제 실수예요"라고 말했지만, 사실은 윗사람이 지시를 명확히 안 해줘서였다. — 42세 교육 및 훈련 사무원</p>
+        </div>
+      </div>
+
+      <div class="insight-bar">
+        <span class="icon">⚠️</span>
+        <span><strong>함정 주의:</strong> 사과의 진정성은 말투가 아니라 다음 행동으로 증명된다. "죄송합니다"만 반복하고 <strong>구체적 대안·재발 방지가 없으면, 사과할수록 오히려 신뢰가 깎인다.</strong></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="file-nav" aria-label="강의 이동">
+  <a href="day01.html">Day 01</a>
+  <span class="sep">·</span>
+  <a href="day02.html">Day 02</a>
+  <span class="sep">·</span>
+  <a href="day03.html">Day 03</a>
+  <span class="sep">·</span>
+  <a href="day04.html">Day 04</a>
+  <span class="sep">·</span>
+  <a href="day05.html">Day 05</a>
+  <span class="sep">·</span>
+  <a href="day06.html">Day 06</a>
+  <span class="sep">·</span>
+  <a href="day07.html">Day 07</a>
+  <span class="sep">·</span>
+  <a href="day08.html">Day 08</a>
+  <span class="sep">·</span>
+  <a href="day09.html">Day 09</a>
+  <span class="sep">·</span>
+  <a href="day10.html">Day 10</a>
+  <span class="sep">·</span>
+  <a href="day11.html">Day 11</a>
+  <span class="sep">·</span>
+  <a href="day12.html" class="active" aria-current="page">Day 12</a>
+  <span class="sep">·</span>
+  <a href="index.html">목록</a>
+</nav>
+</body>
+</html>

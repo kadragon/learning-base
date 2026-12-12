@@ -1,0 +1,20 @@
+.file-nav {
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.file-nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 52rem) {
+  .file-nav {
+    border-radius: 1rem;
+  }
+
+  .file-nav .sep {
+    display: none;
+  }
+}
