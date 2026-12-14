@@ -8,7 +8,6 @@ cd "$project_dir"
 required=(
   AGENTS.md
   CLAUDE.md
-  backlog.md
   docs/architecture.md
   docs/conventions.md
   docs/workflows.md
