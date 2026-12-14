@@ -35,5 +35,5 @@ Brief also includes exit criterion and relevant file paths or commands. Default 
 ## Applying Findings
 
 - Mechanical defects may be fixed in the current change.
-- New behavior becomes a backlog item unless already inside agreed scope.
+- New behavior becomes a GitHub issue labeled `task-queue` unless already inside agreed scope.
 - A finding that contradicts a user decision is reported, not silently applied.
