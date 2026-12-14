@@ -14,7 +14,7 @@
 
 ## Draft Documentation
 
-Ground every repository claim in current files or command output. Documentation changes do not silently change presentation behavior; record missing behavior in `backlog.md`.
+Ground every repository claim in current files or command output. Documentation changes do not silently change presentation behavior; record missing behavior in a GitHub issue labeled `task-queue`.
 
 ## Explore
 
@@ -22,7 +22,7 @@ State question, inspect or prototype, report evidence and tradeoffs, and do not 
 
 ## Sweep
 
-Run `bash tools/sweep.sh` between substantial deck changes. Fix mechanical drift; queue judgment-heavy work in `backlog.md`.
+Run `bash tools/sweep.sh` between substantial deck changes. Fix mechanical drift; queue judgment-heavy work in GitHub issues labeled `task-queue`.
 
 ## Long-Task Handoff
 
