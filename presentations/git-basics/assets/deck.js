@@ -168,6 +168,7 @@
 
   const handleKeydown = (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === " " && event.target.closest("button")) return;
 
     switch (event.key) {
       case "ArrowDown":
