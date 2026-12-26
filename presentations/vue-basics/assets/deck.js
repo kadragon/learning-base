@@ -133,7 +133,7 @@
   };
 
   /*
-   * Below 900px the stylesheet lets a slide scroll instead of clipping. The
+   * In narrow layouts the stylesheet lets a slide scroll. The
    * vertical keys drive the step sequence, so without this a reader can reveal
    * a step that sits past the fold and has no key to reach it. Let those keys
    * scroll first and only advance once the slide is at its end.
@@ -151,6 +151,10 @@
 
     const room = slide.scrollHeight - slide.clientHeight;
     if (room <= 2) return false;
+
+    // Visible overflow can increase scrollHeight even when scrollBy has no effect.
+    const overflowY = getComputedStyle(slide).overflowY;
+    if (overflowY !== "auto" && overflowY !== "scroll") return false;
 
     const atEnd = direction > 0
       ? slide.scrollTop >= room - 2
