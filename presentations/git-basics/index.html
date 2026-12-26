@@ -549,7 +549,7 @@ fatal: not a git repository (or any of the parent directories): .git</pre>
               <i aria-hidden="true">①</i>
               <div>
                 <label class="scm-message">Message<strong>Update project notes</strong></label>
-                <button type="button">Commit</button>
+                <button disabled type="button">Commit</button>
               </div>
             </div>
             <div class="scm-group" data-step="2">
@@ -611,17 +611,17 @@ fatal: not a git repository (or any of the parent directories): .git</pre>
               <aside class="vscode-sidebar">
                 <small>SOURCE CONTROL</small>
                 <label class="commit-input">Message<strong>Initial commit</strong></label>
-                <button data-step="4">Commit</button>
+                <button disabled data-step="4">Commit</button>
               </aside>
               <div class="vscode-editor">
                 <div class="stage-scene">
                   <div class="changes-pane" data-step="2">
-                    <header><span>CHANGES</span><button aria-label="stage">＋</button></header>
+                    <header><span>CHANGES</span><button disabled aria-label="stage">＋</button></header>
                     <div class="file-change"><b>U</b><span>README.md</span><i>＋</i></div>
                   </div>
                   <div class="stage-motion" data-step="3" aria-hidden="true">→</div>
                   <div class="changes-pane changes-pane--staged" data-step="3">
-                    <header><span>STAGED CHANGES</span><button aria-label="unstage">−</button></header>
+                    <header><span>STAGED CHANGES</span><button disabled aria-label="unstage">−</button></header>
                     <div class="file-change"><b>A</b><span>README.md</span><i>✓</i></div>
                   </div>
                 </div>
@@ -723,8 +723,8 @@ Deleted branch feature/hello (was b5f2735).</pre>
             <nav class="vscode-rail"><span><svg class="ic" aria-hidden="true"><use href="#ic-explorer" /></svg></span><span><svg class="ic" aria-hidden="true"><use href="#ic-search" /></svg></span><span class="active"><svg class="ic" aria-hidden="true"><use href="#ic-scm" /></svg></span></nav>
             <aside class="vscode-sidebar">
               <small>SOURCE CONTROL</small>
-              <button>Clone Repository</button>
-              <button class="ghost">Initialize Repository</button>
+              <button disabled>Clone Repository</button>
+              <button disabled class="ghost">Initialize Repository</button>
             </aside>
             <div class="vscode-editor">
               <div class="command-palette" data-step="2">
@@ -834,17 +834,17 @@ Deleted branch feature/hello (was b5f2735).</pre>
             <aside class="vscode-sidebar">
               <small>SOURCE CONTROL</small>
               <label class="commit-input">Message<strong>Update team introduction</strong></label>
-              <button data-step="3">Commit</button>
+              <button disabled data-step="3">Commit</button>
             </aside>
             <div class="vscode-editor">
               <div class="stage-scene">
                 <div class="changes-pane" data-step="1">
-                  <header><span>CHANGES</span><button aria-label="stage">＋</button></header>
+                  <header><span>CHANGES</span><button disabled aria-label="stage">＋</button></header>
                   <div class="file-change"><b>M</b><span>team.md</span><i>＋</i></div>
                 </div>
                 <div class="stage-motion" data-step="2" aria-hidden="true">→</div>
                 <div class="changes-pane changes-pane--staged" data-step="2">
-                  <header><span>STAGED CHANGES</span><button aria-label="unstage">−</button></header>
+                  <header><span>STAGED CHANGES</span><button disabled aria-label="unstage">−</button></header>
                   <div class="file-change"><b>M</b><span>team.md</span><i>✓</i></div>
                 </div>
               </div>
@@ -982,7 +982,7 @@ build/
             <div class="pr-meta">
               <p><small>변경</small><strong>1 file · +1 −1</strong></p>
               <p><small>리뷰어</small><strong>옆자리 짝 1명</strong></p>
-              <button class="pr-action" data-step="2">Create Pull Request</button>
+              <button disabled class="pr-action" data-step="2">Create Pull Request</button>
             </div>
           </div>
         </div>
@@ -1129,12 +1129,12 @@ Message: 안전하게 함께 개발하기
           <div class="merge-panel merge-panel--incoming">
             <small>INCOMING · main</small>
             <code>Message: <mark>안전하게</mark> 함께 개발하기</code>
-            <button data-step="2">Accept Incoming</button>
+            <button disabled data-step="2">Accept Incoming</button>
           </div>
           <div class="merge-panel merge-panel--current">
             <small>CURRENT · feature</small>
             <code>Message: <mark>즐겁게</mark> 함께 개발하기</code>
-            <button data-step="2">Accept Current</button>
+            <button disabled data-step="2">Accept Current</button>
           </div>
           <div class="merge-panel merge-panel--result" data-step="3">
             <small>RESULT · 최종 결과 (직접 편집 가능)</small>
@@ -1416,7 +1416,7 @@ Message: 안전하게 함께 개발하기
             <aside class="vscode-sidebar">
               <small>SOURCE CONTROL</small>
               <p>Git 저장소가 설정되지 않은 일반 폴더</p>
-              <button data-step="2">Initialize Repository</button>
+              <button disabled data-step="2">Initialize Repository</button>
             </aside>
             <div class="vscode-editor">
               <div class="init-practice" data-step="2">
