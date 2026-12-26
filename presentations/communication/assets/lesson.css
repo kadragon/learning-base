@@ -18,3 +18,29 @@
     display: none;
   }
 }
+
+/* Leave room for the actual number of navigation rows on short screens. */
+@media (max-height: 36rem) {
+  body {
+    flex-direction: column;
+  }
+
+  .file-nav {
+    position: static;
+    transform: none;
+    margin-bottom: 2.5vh;
+  }
+
+  .stage {
+    flex: 1;
+    width: 100%;
+    container-type: size;
+  }
+
+  .slide {
+    --s: min(100cqw / 80, 100cqh / 45);
+    width: calc(80 * var(--s));
+    height: calc(45 * var(--s));
+    margin: auto;
+  }
+}
