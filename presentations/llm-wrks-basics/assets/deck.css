@@ -728,6 +728,12 @@ dialog::backdrop {
 .dialog-heading h2 {
   font-size: 28px;
 }
+#copy-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  line-height: 1.6;
+}
 #notes-content {
   font-size: 21px;
   line-height: 1.8;

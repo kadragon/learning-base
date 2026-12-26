@@ -6,6 +6,7 @@
   const previous = document.querySelector("#previous");
   const next = document.querySelector("#next");
   const notes = document.querySelector("#notes-dialog");
+  const copyDialog = document.querySelector("#copy-dialog");
   const status = document.querySelector("#status");
   let slideIndex = 0;
   let statusTimer;
@@ -98,9 +99,10 @@
     else move(slideIndex + direction);
   };
   const handleKeydown = (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || notes.open) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || copyDialog.open) return;
     if (event.target.closest("select,input,textarea,[contenteditable=true]"))
       return;
+    if (notes.open && event.key.toLowerCase() !== "n") return;
     if (event.key === " " && event.target.closest("button,a,summary")) return;
     switch (event.key) {
       case "ArrowRight":
@@ -133,7 +135,7 @@
       case "n":
       case "N":
         event.preventDefault();
-        toggleNotes();
+        if (!event.repeat) toggleNotes();
         break;
       case "f":
       case "F":
@@ -170,18 +172,26 @@
   });
   document.querySelectorAll("[data-copy]").forEach((button) => {
     button.addEventListener("click", async () => {
-      const element = document.getElementById(button.dataset.copy);
+      let element = document.getElementById(button.dataset.copy);
       try {
         if (!navigator.clipboard) throw new Error("Clipboard unavailable");
         await navigator.clipboard.writeText(element.textContent);
         announce("복사했습니다. 웍스AI 대화에 붙여 넣으세요.");
       } catch {
+        if (element.closest("[inert]")) {
+          const content = copyDialog.querySelector("#copy-content");
+          content.textContent = element.textContent;
+          status.textContent = "";
+          copyDialog.showModal();
+          element = content;
+        }
         const range = document.createRange();
         range.selectNodeContents(element);
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-        announce("본문을 선택했습니다. Ctrl+C 또는 ⌘C로 복사하세요.");
+        if (!copyDialog.open)
+          announce("본문을 선택했습니다. Ctrl+C 또는 ⌘C로 복사하세요.");
       }
     });
   });
