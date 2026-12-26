@@ -66,9 +66,10 @@ VALID_KINDS = ("fixture", "capture", "uniweb")
 # `<p v-if="isLoading">불러오는 중…</p>` contains an ellipsis but is content, and
 # `[...ids.value, id]` contains `...` but is spread syntax.
 COMMENT_SPAN = re.compile(r'<span class="c">.*?</span>', re.S)
+INLINE_ELISION = re.compile(r'<span class="c">/\*.*?\*/</span>')
 ELISION_ONLY = re.compile(r"^[\s.…]*(\.\.\.|…)[\s.…]*$")
 COMMENT_ONLY = re.compile(r"^\s*(//|/\*|\*|#|<!--)")
-# A run this short matches almost anywhere, so it is evidence of nothing.
+# Short runs must match too, but cannot identify an alternative fixture.
 MIN_CHUNK = 8
 
 
@@ -123,11 +124,13 @@ def runs(block: str, split_blank: bool) -> list[tuple[str, str]]:
     can name something a reader can find.
     """
     groups: list[list[str]] = [[]]
+    # Give the marker its own line so the code on either side stays in its run.
+    block = INLINE_ELISION.sub(r"\n\g<0>\n", block)
     for line in block.splitlines():
         blank = not line.strip()
         if blank and not split_blank:
             continue
-        if blank or is_boundary(line) or "/*" in line:
+        if blank or is_boundary(line):
             groups.append([])
         else:
             groups[-1].append(strip_markup(line))
@@ -321,8 +324,6 @@ def check_deck(slug: str) -> list[str]:
         cursor = 0
         matched = True
         for chunk, first_line in pieces:
-            if len(chunk) < MIN_CHUNK:
-                continue  # too short to be evidence of anything
             at = haystack.find(chunk, cursor)
             if at < 0:
                 problems.append(
