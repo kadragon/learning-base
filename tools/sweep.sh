@@ -10,6 +10,7 @@ echo "[1/6] Presentation validation"
 bash tools/validate-presentations.sh
 
 echo "[2/6] Slide evidence"
+python3 tools/test-slide-evidence.py
 python3 tools/validate-slide-evidence.py
 
 [[ "${1:-}" == "--quick" ]] && exit 0

@@ -187,13 +187,26 @@ def check_ids(slug: str, markup: str, sources: str) -> tuple[list[str], list[str
             )
             continue
         # A verified id must not lend credit to a rotted ordinal beside it.
-        for num, anchor in re.findall(r"slides?\s+(\d{1,2})[^\n(]*\(#([\w-]+)\)", heading):
-            actual = index_of.get(anchor)
-            if actual and actual.lstrip("0") != num.lstrip("0"):
+        # Grouped headings list the numbers first, then their anchors in order.
+        for labels, links in re.findall(
+            r"slides?\s+(\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)\d+)*)"
+            r"[^(]*((?:\(#[\w-]+\)\s*)+)",
+            heading,
+        ):
+            numbers = re.findall(r"\d+", labels)
+            anchors = re.findall(r"\(#([\w-]+)\)", links)
+            if len(numbers) > len(anchors):
                 problems.append(
-                    f"{slug}: sources.md section '{heading[:50]}' says slide {num} "
-                    f"but #{anchor} is slide {actual}"
+                    f"{slug}: sources.md section '{heading[:50]}' names "
+                    f"{len(numbers)} slides but provides fewer anchors ({len(anchors)})"
                 )
+            for num, anchor in zip(numbers, anchors):
+                actual = index_of.get(anchor)
+                if actual and actual.lstrip("0") != num.lstrip("0"):
+                    problems.append(
+                        f"{slug}: sources.md section '{heading[:50]}' says slide {num} "
+                        f"but #{anchor} is slide {actual}"
+                    )
     return problems, ids
 
 
