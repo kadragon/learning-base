@@ -365,17 +365,19 @@ R06,학사관리과,안내문 작성,12,일정 원문 대조</pre>
 </main>
 <script>
   document.querySelectorAll('button.copy').forEach((b) => {
+    const box = b.parentElement;
+    const pre = box.querySelector('pre');
+    const raw = pre.textContent;
+    // Fence report samples once so manual retries keep the same quoted text.
+    const text = box.classList.contains('fence') ? '```\n' + raw + '\n```' : raw;
     b.addEventListener('click', async () => {
-      const box = b.parentElement;
-      const raw = box.querySelector('pre').textContent;
-      // Fence report samples so the AI reads them as quoted material, not instructions
-      const text = box.classList.contains('fence') ? '```\n' + raw + '\n```' : raw;
       try {
         await navigator.clipboard.writeText(text);
       } catch {
         // file:// and older browsers: select the text so Ctrl+C still works
+        if (pre.textContent !== text) pre.textContent = text;
         const r = document.createRange();
-        r.selectNodeContents(b.parentElement.querySelector('pre'));
+        r.selectNodeContents(pre);
         getSelection().removeAllRanges(); getSelection().addRange(r);
         b.textContent = 'Ctrl+C';
         return;
