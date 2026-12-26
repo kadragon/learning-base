@@ -193,7 +193,7 @@ def check_ids(slug: str, markup: str, sources: str) -> tuple[list[str], list[str
         # Grouped headings list the numbers first, then their anchors in order.
         for labels, links in re.findall(
             r"slides?\s+(\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)\d+)*)"
-            r"[^(]*((?:\(#[\w-]+\)\s*)+)",
+            r"[^(]*(\(#[\w-]+\)(?:(?:,\s*(?:and\s+)?|\s+and\s+|\s*)\(#[\w-]+\))*)",
             heading,
         ):
             numbers = re.findall(r"\d+", labels)

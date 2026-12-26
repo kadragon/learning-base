@@ -40,6 +40,8 @@ class HeadingTests(unittest.TestCase):
         for heading, mismatch in (
             ("slide 99 footnote (#first)", "#first is slide 01"),
             ("slides 01 and 99 (#first) (#middle)", "#middle is slide 12"),
+            ("slides 01 and 99 (#first), (#middle)", "#middle is slide 12"),
+            ("slides 01 and 99 (#first) and (#middle)", "#middle is slide 12"),
             ("slides 01, 12, and 99 (#first) (#middle) (#last)", "#last is slide 23"),
         ):
             with self.subTest(heading=heading):
@@ -54,6 +56,8 @@ class HeadingTests(unittest.TestCase):
         for heading in (
             "slide 1 footnote (#first)",
             "slides 01 and 12 (#first) (#middle)",
+            "slides 01 and 12 (#first), (#middle)",
+            "slides 01 and 12 (#first) and (#middle)",
             "slides 01, 12, and 23 (#first) (#middle) (#last)",
             "What the slides abbreviate — (#first) (#middle)",
         ):
