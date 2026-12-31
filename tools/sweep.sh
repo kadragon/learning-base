@@ -8,6 +8,7 @@ cd "$project_dir"
 
 echo "[1/6] Presentation validation"
 bash tools/validate-presentations.sh
+bash tools/test-presentation-assets.sh
 
 echo "[2/6] Slide evidence"
 python3 tools/test-slide-evidence.py
