@@ -18,14 +18,30 @@ write_deck() {
 HTML
 }
 
-write_deck img src local.png ''
-bash "$validator" >/dev/null
-
-for asset in 'img src' 'script src </script>' 'link href'; do
-  read -r tag attr closing <<< "$asset"
-  write_deck "$tag" "$attr" https://example.invalid/file "$closing"
-  if bash "$validator" > "$root/log" 2>&1 || ! grep -q 'loads a remote runtime asset' "$root/log"; then
-    echo "Expected rejection of multiline <$tag> with remote $attr" >&2
+expect_remote_asset() {
+  if bash "$validator" > "$root/log" 2>&1 || ! grep -Fq "$1 loads a remote runtime asset" "$root/log"; then
+    echo "Expected rejection of $2 in $1" >&2
+    cat "$root/log" >&2
     exit 1
   fi
+}
+
+write_deck img src local.png ''
+touch "$deck/local.js"
+echo '<script src = "local.js"></script>' > "$deck/practice.html"
+bash "$validator" >/dev/null
+
+for asset in 'img src' 'script src </script>' 'link href' 'audio src </audio>'; do
+  read -r tag attr closing <<< "$asset"
+  write_deck "$tag" "$attr" https://example.invalid/file "$closing"
+  expect_remote_asset "$deck/index.html" "multiline <$tag> with remote $attr"
+done
+
+write_deck img src http://example.invalid/file ''
+expect_remote_asset "$deck/index.html" "HTTP image"
+
+write_deck img src local.png ''
+for assignment in '=' ' = '; do
+  printf '<script src%s"https://example.invalid/file"></script>\n' "$assignment" > "$deck/practice.html"
+  expect_remote_asset "$deck/practice.html" "remote script with src$assignment"
 done

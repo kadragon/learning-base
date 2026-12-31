@@ -80,13 +80,15 @@ while IFS= read -r -d '' deck; do
         "Handle keyboard navigation for forward and backward movement." \
         "docs/conventions.md"
   fi
+done < <(find "$presentations_dir" -mindepth 2 -maxdepth 2 -name index.html -print0)
 
-  if rg -U -n -i '<script[^>]+src=["'\'']https?://|<link[^>]+href=["'\'']https?://|<(img|video|audio|source)[^>]+src=["'\'']https?://' "$deck"; then
-    report_failure "$deck loads a remote runtime asset" \
+while IFS= read -r -d '' page; do
+  if rg -U -n -i '<(script|img|video|audio|source)[^>]+src\s*=\s*["'\'']https?://|<link[^>]+href\s*=\s*["'\'']https?://' "$page"; then
+    report_failure "$page loads a remote runtime asset" \
       "Store the asset in the repository and use a relative path." \
       "docs/architecture.md"
   fi
-done < <(find "$presentations_dir" -mindepth 2 -maxdepth 2 -name index.html -print0)
+done < <(find "$presentations_dir" -type f -name '*.html' -print0)
 
 if (( failures > 0 )); then
   printf 'Presentation validation failed: %d issue(s)\n' "$failures" >&2
