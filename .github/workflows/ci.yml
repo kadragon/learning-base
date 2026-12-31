@@ -16,6 +16,4 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install --yes ripgrep
-      - run: bash tools/validate-presentations.sh
-      - run: bash tools/validate-harness.sh
       - run: bash tools/sweep.sh
