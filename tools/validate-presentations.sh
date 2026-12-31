@@ -81,7 +81,7 @@ while IFS= read -r -d '' deck; do
         "docs/conventions.md"
   fi
 
-  if rg -n -i '<script[^>]+src=["'\'']https?://|<link[^>]+href=["'\'']https?://|<(img|video|audio|source)[^>]+src=["'\'']https?://' "$deck"; then
+  if rg -U -n -i '<script[^>]+src=["'\'']https?://|<link[^>]+href=["'\'']https?://|<(img|video|audio|source)[^>]+src=["'\'']https?://' "$deck"; then
     report_failure "$deck loads a remote runtime asset" \
       "Store the asset in the repository and use a relative path." \
       "docs/architecture.md"
